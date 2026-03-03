@@ -1,0 +1,20 @@
+name: qwen3-8b-fp8
+
+model:
+  path: Qwen/Qwen3-8B-FP8
+
+env:
+  OMP_NUM_THREADS: "1"
+  HF_HUB_READ_TIMEOUT: "120"
+  HF_HUB_ETAG_TIMEOUT: "60"
+  HF_HUB_ENABLE_HF_TRANSFER: "1"
+
+vllm:
+  tensor_parallel_size: 1
+  gpu_memory_utilization: 0.90
+  max_model_len: 10240
+  max_num_seqs: 88
+  enable_chunked_prefill: true
+  enable_prefix_caching: false
+  trust_remote_code: true
+  served_model_name: Qwen/Qwen3-8B-FP8

@@ -1,0 +1,27 @@
+[project]
+name = "min-infer-triton"
+version = "0.1.0"
+description = "Minimal correctness-first inference framework for decoder-only text generation using Triton kernels"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.1.0",
+    "triton>=2.2.0",
+    "transformers>=4.40.0",
+    "safetensors>=0.4.0",
+    "huggingface_hub>=0.20.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["inference*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
